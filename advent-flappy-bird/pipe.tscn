@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://c4h8v2jch2qv1"]
+
+[ext_resource type="Script" uid="uid://caqab68wchkv" path="res://pipe.gd" id="1_78010"]
+[ext_resource type="Texture2D" uid="uid://dygl8bjky1s1q" path="res://pipe.png" id="2_arayy"]
+[ext_resource type="Texture2D" uid="uid://c3vlxll6sy0bi" path="res://coin.png" id="3_arayy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ostoq"]
+size = Vector2(78, 36.38682)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ajtct"]
+size = Vector2(72, 524)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_loq3h"]
+size = Vector2(78, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ketxm"]
+size = Vector2(72, 524)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ostoq"]
+radius = 63.0
+
+[node name="Pipe" type="Area2D" unique_id=951732496 groups=["pipes"]]
+script = ExtResource("1_78010")
+
+[node name="Lower" type="Sprite2D" parent="." unique_id=1210667299]
+texture = ExtResource("2_arayy")
+offset = Vector2(0, 380)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1720307655]
+position = Vector2(9.536743e-07, 117.80659)
+shape = SubResource("RectangleShape2D_ostoq")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=345036027]
+position = Vector2(0, 398)
+shape = SubResource("RectangleShape2D_ajtct")
+
+[node name="Upper" type="Sprite2D" parent="." unique_id=363206]
+texture = ExtResource("2_arayy")
+offset = Vector2(0, -380)
+flip_v = true
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="." unique_id=1908622850]
+position = Vector2(0, -118)
+shape = SubResource("RectangleShape2D_loq3h")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="." unique_id=688944124]
+position = Vector2(0, -398)
+shape = SubResource("RectangleShape2D_ketxm")
+
+[node name="ScoreArea" type="Area2D" parent="." unique_id=1660150151]
+position = Vector2(100, 0)
+
+[node name="coin" type="Sprite2D" parent="ScoreArea" unique_id=449611327]
+position = Vector2(-280, -2)
+texture = ExtResource("3_arayy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScoreArea" unique_id=1029234026]
+position = Vector2(-280, -2)
+shape = SubResource("CircleShape2D_ostoq")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_entered" from="ScoreArea" to="." method="_on_score_area_body_entered"]
